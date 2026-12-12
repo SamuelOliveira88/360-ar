@@ -1,13 +1,54 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>360 Home Club em AR (ilustrativo)</title>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>360 Home Club Taboão em realidade aumentada</title>
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
-<style>body{font-family:sans-serif;margin:0;padding:16px;background:#f5f5f5}model-viewer{width:100%;height:55vh;background:#fff;border-radius:12px}h2{margin:20px 0 8px}p{color:#555;font-size:14px}.ar{display:block;text-align:center;margin:10px 0 24px;padding:14px;border-radius:30px;background:#a84a20;color:#fff;font-weight:bold;text-decoration:none;font-size:17px}</style></head><body>
-<h1>360 Home Club Taboão</h1><p>Modelos aproximados e ilustrativos.</p>
-<h2>Maquete</h2>
-<model-viewer src="predio_360_maquete.glb" ar ar-modes="scene-viewer webxr quick-look" ar-placement="floor" camera-controls auto-rotate shadow-intensity="1" alt="Maquete ilustrativa"></model-viewer>
-<a class="ar" href="intent://arvr.google.com/scene-viewer/1.0?file=https%3A%2F%2Fsamueloliveira88.github.io%2F360-ar%2Fpredio_360_maquete.glb&mode=ar_preferred&title=360%20Home%20Club%20-%20Maquete%20%28ilustrativa%29#Intent;scheme=https;package=com.google.ar.core;action=android.intent.action.VIEW;S.browser_fallback_url=https%3A%2F%2Fsamueloliveira88.github.io%2F360-ar%2F;end;">Ver a maquete na minha mesa</a>
-<h2>Apartamento 41 m²</h2>
-<model-viewer src="apto_360_41m2.glb" ar ar-modes="scene-viewer webxr quick-look" camera-controls shadow-intensity="1" alt="Planta ilustrativa"></model-viewer>
-<a class="ar" href="intent://arvr.google.com/scene-viewer/1.0?file=https%3A%2F%2Fsamueloliveira88.github.io%2F360-ar%2Fapto_360_41m2.glb&mode=ar_preferred&title=360%20Home%20Club%20-%20Apto%2041%20m2%20%28ilustrativo%29#Intent;scheme=https;package=com.google.ar.core;action=android.intent.action.VIEW;S.browser_fallback_url=https%3A%2F%2Fsamueloliveira88.github.io%2F360-ar%2F;end;">Ver o apartamento na minha mesa</a>
-<p>Se pedir para instalar o "Google Play Services para AR", instale e toque de novo.</p>
-</body></html>
+<style>
+  :root{--fundo:#f6f3ee;--texto:#1d1d1f;--suave:#5b5b60;--destaque:#e4572e}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:var(--texto)}
+  header{padding:28px 18px 8px;max-width:900px;margin:auto}
+  header p{color:var(--suave);margin:6px 0 0;font-size:15px}
+  h1{font-size:26px;margin:0}
+  main{max-width:900px;margin:auto;padding:0 14px 20px}
+  section{background:#fff;border-radius:16px;margin:16px 0;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  section h2{font-size:18px;margin:0;padding:14px 16px 0}
+  section .sub{color:var(--suave);font-size:14px;padding:2px 16px 0;margin:0}
+  model-viewer{width:100%;height:62vh;min-height:320px;background:#fff;--poster-color:#fff}
+  .ar-btn{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);border:0;border-radius:999px;
+    background:var(--destaque);color:#fff;font-size:16px;font-weight:600;padding:12px 22px;box-shadow:0 4px 14px rgba(0,0,0,.2);cursor:pointer}
+  footer{max-width:900px;margin:auto;padding:8px 18px 32px;color:var(--suave);font-size:13px;line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+  <h1>360 Home Club Taboão</h1>
+  <p>Gire com o dedo. No celular, toque em <b>Ver na minha mesa</b> e aponte a câmera para uma mesa.</p>
+</header>
+<main>
+  <section>
+    <h2>Maquete do condomínio</h2>
+    <p class="sub">2 blocos sobre a implantação do térreo · escala 1:200</p>
+    <model-viewer src="predio_360_maquete.glb" alt="Maquete ilustrativa do 360 Home Club Taboão"
+      ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="fixed"
+      camera-controls auto-rotate camera-orbit="30deg 65deg auto" shadow-intensity="1" touch-action="pan-y">
+      <button slot="ar-button" class="ar-btn">Ver na minha mesa</button>
+    </model-viewer>
+  </section>
+  <section>
+    <h2>Apartamento 2 dormitórios · 41,79 m²</h2>
+    <p class="sub">Bloco 1 · tipo 1 · final 1 · escala 1:20</p>
+    <model-viewer src="apto_360_41m2.glb" alt="Apartamento ilustrativo de 41,79 m²"
+      ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="fixed"
+      camera-controls auto-rotate camera-orbit="15deg 30deg auto" shadow-intensity="1" touch-action="pan-y">
+      <button slot="ar-button" class="ar-btn">Ver na minha mesa</button>
+    </model-viewer>
+  </section>
+</main>
+<footer>
+  Modelos ilustrativos, com proporções aproximadas. Não substituem o memorial descritivo nem as plantas oficiais do empreendimento.
+</footer>
+</body>
+</html>
